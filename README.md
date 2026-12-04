@@ -92,7 +92,7 @@ Cliente / Swagger UI (/docs)
    DATABASE_URL=sqlite:///./payments.db
 
    # Credenciais Staging Juntos Se Faz
-   JUNTOS_BASE_URL=[https://www.juntosefaz.com.br/gateway/api/v1](https://www.juntosefaz.com.br/gateway/api/v1)
+   JUNTOS_BASE_URL=https://www.juntosefaz.com.br/gateway/api/v1
    JUNTOS_API_TOKEN=seu_token_staging
    JUNTOS_TIMEOUT_SECONDS=10.0
    ```

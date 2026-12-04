@@ -72,9 +72,6 @@ def list_payments(
     response_model=List[PaymentResponse],
     summary="Buscar pagamentos por nome do cliente",
     description="Retorna as transações associadas ao nome (ou trecho do nome) informado.",
-    responses={
-        404: {"model": ErrorResponse, "description": "Nenhum pagamento encontrado para o nome informado"},
-    },
 )
 def get_payments_by_customer_name(
     customer_name: str,
@@ -88,10 +85,4 @@ def get_payments_by_customer_name(
         )
 
     service = PaymentService(db)
-    payments = service.get_payments_by_customer_name(customer_name)
-    if not payments:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Nenhum pagamento encontrado para o nome informado.",
-        )
-    return payments
+    return service.get_payments_by_customer_name(customer_name)

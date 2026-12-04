@@ -14,6 +14,10 @@ class PaymentStatus(str, enum.Enum):
     CANCELED = "CANCELED"
 
 
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 class Payment(Base):
     __tablename__ = "payments"
 
@@ -23,17 +27,17 @@ class Payment(Base):
     amount_cents = Column(Integer, nullable=False)
     currency = Column(String(3), nullable=False, default="BRL")
     payment_method = Column(String(30), nullable=False, default="PIX")
-    customer_name = Column(String(120), nullable=False)
+    customer_name = Column(String(120), nullable=False, index=True)
     customer_email = Column(String(150), nullable=False)
     customer_document = Column(String(20), nullable=False)
     status = Column(Enum(PaymentStatus), nullable=False, default=PaymentStatus.PENDING)
     provider = Column(String(30), nullable=False, default="juntos_se_faz")
     provider_status = Column(String(50), nullable=True)
     error_message = Column(Text, nullable=True)
-    created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
     updated_at = Column(
-        DateTime,
+        DateTime(timezone=True),
         nullable=False,
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
+        default=utc_now,
+        onupdate=utc_now,
     )

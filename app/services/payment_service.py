@@ -116,6 +116,8 @@ class PaymentService:
         logger.info("Listagem de pagamentos concluída | total=%d filtro_status=%s", len(payments), status)
         return payments
 
+    
+
     def get_payments_by_customer_name(self, customer_name: str) -> List[Payment]:
         search_term = f"%{customer_name.strip()}%"
         payments = (
@@ -124,11 +126,5 @@ class PaymentService:
             .order_by(Payment.created_at.desc())
             .all()
         )
-        if not payments:
-            logger.warning("Nenhum pagamento encontrado para o filtro de cliente informado.")
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Nenhum pagamento encontrado para o nome informado.",
-            )
         logger.info("Busca por cliente concluída | total=%d", len(payments))
         return payments
