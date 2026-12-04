@@ -1,3 +1,4 @@
+import logging
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -9,6 +10,7 @@ from app.models.payment import PaymentStatus
 from app.schemas.payment import ErrorResponse, PaymentCreateRequest, PaymentResponse
 from app.services.payment_service import PaymentService
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/payments", tags=["Payments"])
 
 
@@ -17,11 +19,11 @@ router = APIRouter(prefix="/payments", tags=["Payments"])
     response_model=PaymentResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Criar transação de pagamento",
-    description="Registra uma transação local e envia a cobrança para o ambiente Sandbox da Pagsmile.",
+    description="Registra uma transação local e envia a cobrança para o ambiente de staging da Juntos Se Faz.",
     responses={
         400: {"model": ErrorResponse, "description": "Transação rejeitada pelo provedor"},
         422: {"description": "Erro de validação nos dados enviados"},
-        502: {"model": ErrorResponse, "description": "Falha de comunicação com a Pagsmile"},
+        502: {"model": ErrorResponse, "description": "Falha de comunicação com a Juntos Se Faz"},
     },
 )
 def create_payment(payload: PaymentCreateRequest, db: Session = Depends(get_db)):
@@ -42,7 +44,7 @@ def create_payment(payload: PaymentCreateRequest, db: Session = Depends(get_db))
 )
 def get_payment(
     payment_id: str,
-    sync: bool = Query(default=False, description="Se true, consulta status atualizado na Pagsmile"),
+    sync: bool = Query(default=False, description="Se true, consulta status atualizado na Juntos Se Faz"),
     db: Session = Depends(get_db),
 ):
     service = PaymentService(db)
@@ -79,6 +81,7 @@ def get_payments_by_customer_name(
     db: Session = Depends(get_db),
 ):
     if not customer_name.strip():
+        logger.warning("Busca por nome de cliente rejeitada: parâmetro vazio.")
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="O nome do cliente não pode estar vazio.",
@@ -91,4 +94,4 @@ def get_payments_by_customer_name(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Nenhum pagamento encontrado para o nome informado.",
         )
-    return payments    
+    return payments

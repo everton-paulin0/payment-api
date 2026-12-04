@@ -27,7 +27,7 @@ class Payment(Base):
     customer_email = Column(String(150), nullable=False)
     customer_document = Column(String(20), nullable=False)
     status = Column(Enum(PaymentStatus), nullable=False, default=PaymentStatus.PENDING)
-    provider = Column(String(30), nullable=False, default="pagsmile")
+    provider = Column(String(30), nullable=False, default="juntos_se_faz")
     provider_status = Column(String(50), nullable=True)
     error_message = Column(Text, nullable=True)
     created_at = Column(DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
