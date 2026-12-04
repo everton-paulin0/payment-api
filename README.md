@@ -1,4 +1,4 @@
-# Juntos Se Faz Payment API
+# Payment API
 
 API REST desenvolvida com **FastAPI**, **SQLAlchemy**, **Pydantic** e **httpx** para registro, consulta e acompanhamento de transações de pagamento integradas ao ambiente de testes (**staging**) da **Juntos Se Faz**, com persistência local em **SQLite**, logs estruturados e testes automatizados com **pytest**.
 
